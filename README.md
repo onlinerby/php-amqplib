@@ -260,6 +260,12 @@ You can find a more excessive example in [#444](https://github.com/php-amqplib/p
 
 ## UNIX Signals ##
 
+An idle consumer can return from `wait()` when a signal arrives. Once a delivery
+has started, the client continues reading its content before calling the handler.
+A positive connection read timeout bounds the wait for missing content. If that
+wait expires, the client closes the connection and the broker can redeliver the
+unacknowledged message. A zero read timeout allows an unlimited wait.
+
 If you have installed [PCNTL extension](http://www.php.net/manual/en/book.pcntl.php) dispatching of signal will be handled when consumer is not processing message.
 
 ```php
